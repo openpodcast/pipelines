@@ -7,16 +7,14 @@ from queue import Queue
 from loguru import logger
 from spotifyconnector import SpotifyConnector
 from spotifyconnector.connector import CredentialsExpired
+from spotifygraphqlconnector import SpotifyGraphQLConnector
 
 from job.dates import get_date_range
+from job.demographics import fetch_episode_aggregate, fetch_show_aggregate
 from job.fetch_params import FetchParams
 from job.load_env import load_env, load_file_or_env
 from job.open_podcast import OpenPodcastConnector
-from job.spotify import (
-    aggregate_or_empty,
-    get_episode_release_date,
-    normalize_performance,
-)
+from job.spotify import get_episode_release_date, normalize_performance
 from job.worker import worker
 
 # The Spotify API imposes exactly 30 days of data for "total" and "faceted" impressions
@@ -102,6 +100,15 @@ try:
         podcast_id=SPOTIFY_PODCAST_ID,
         sp_dc=SP_DC,
         sp_key=SP_KEY,
+    )
+
+    # Audience demographics are only served by the Creators GraphQL API now
+    # (the REST `aggregate` endpoint returns HTTP 500 for every request)
+    show_uri = f"spotify:show:{SPOTIFY_PODCAST_ID}"
+    spotify_graphql = SpotifyGraphQLConnector(
+        sp_dc=SP_DC,
+        sp_key=SP_KEY,
+        show_uri=show_uri,
     )
 
     open_podcast = OpenPodcastConnector(
@@ -216,14 +223,12 @@ try:
             end_date=date_range.end,
         ),
     ] + [
-        # Fetch aggregate data for the podcast for each individual day
-        # Otherwise we get all data merged into one
+        # Fetch aggregate (demographics) data for the podcast for each
+        # individual day. Otherwise we get all data merged into one
         FetchParams(
             openpodcast_endpoint="aggregate",
-            spotify_call=lambda current_date=current_date: aggregate_or_empty(
-                lambda: spotify.aggregate(current_date, current_date),
-                current_date,
-                current_date,
+            spotify_call=lambda current_date=current_date: fetch_show_aggregate(
+                spotify_graphql, show_uri, current_date
             ),
             start_date=current_date,
             end_date=current_date,
@@ -306,15 +311,7 @@ try:
             FetchParams(
                 openpodcast_endpoint="aggregate",
                 spotify_call=lambda current_date=current_date, episode_id=episode_id: (
-                    aggregate_or_empty(
-                        lambda: spotify.aggregate(
-                            current_date,
-                            current_date,
-                            episode=episode_id,
-                        ),
-                        current_date,
-                        current_date,
-                    )
+                    fetch_episode_aggregate(spotify_graphql, episode_id, current_date)
                 ),
                 start_date=current_date,
                 end_date=current_date,
