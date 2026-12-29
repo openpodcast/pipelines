@@ -174,7 +174,7 @@ requires-dist = [
     { name = "pyyaml", specifier = ">=6.0.3" },
     { name = "requests", specifier = ">=2.32.5" },
     { name = "spotifyconnector", specifier = ">=0.8.3" },
-    { name = "spotifygraphqlconnector", specifier = ">=0.5.3" },
+    { name = "spotifygraphqlconnector", specifier = ">=0.5.4" },
     { name = "tenacity", specifier = ">=9.1.4" },
 ]
 
@@ -546,7 +546,7 @@ wheels = [
 
 [[package]]
 name = "spotifygraphqlconnector"
-version = "0.5.3"
+version = "0.5.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "loguru" },
@@ -554,9 +554,9 @@ dependencies = [
     { name = "requests" },
     { name = "tenacity" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/68/7c/cc09908af71e1763c19f890590fd154792910f041a79faf7bbef2c4933e2/spotifygraphqlconnector-0.5.3.tar.gz", hash = "sha256:a0145172b6f8246b2aac2aba4567cd6718999eeb45cae6ca7d4dd01d7fc69b42", size = 28090, upload-time = "2026-09-02T09:08:07.624Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8d/a2/afd8398bfba749f45e973e48af2a87ac6202b04f780b04d910795c95fc6c/spotifygraphqlconnector-0.5.4.tar.gz", hash = "sha256:12edea191667c04d7694e72e13e3bc6c23064293f1544398c46eb6bfee3149cc", size = 28678, upload-time = "2026-12-29T12:30:15.753Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c5/8d/0715339eb3749d5a08a3024c54d807331018b4ddee8eb57f62f3ad10dc61/spotifygraphqlconnector-0.5.3-py3-none-any.whl", hash = "sha256:7386a9af70e3772403a30fa91aae679623c3294414cfcfcc3a5894d7f29af3ee", size = 28913, upload-time = "2026-09-02T09:08:06.706Z" },
+    { url = "https://files.pythonhosted.org/packages/e4/4b/576ac02feebcc0bbfa3d810b96ea6d5e0175104ea14a5584fd31df496fa0/spotifygraphqlconnector-0.5.4-py3-none-any.whl", hash = "sha256:589631d0cc8fae3f29e477047accfc7d48cf8b5e74f063ba9502b53623c27bae", size = 29370, upload-time = "2026-12-29T12:30:14.952Z" },
 ]
 
 [[package]]
