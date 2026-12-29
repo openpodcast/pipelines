@@ -3,7 +3,7 @@ name = "spotify-pipeline"
 version = "0.1.0"
 description = "Open Podcast pipeline that fetches podcast analytics from the Spotify for Podcasters REST API."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [
     { name = "Open Podcast" },
@@ -11,6 +11,7 @@ authors = [
 
 dependencies = [
     "spotifyconnector>=0.8.3",
+    "spotifygraphqlconnector>=0.5.4",
     "loguru>=0.7.3",
     "requests>=2.32.5",
 ]
